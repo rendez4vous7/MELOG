@@ -1,0 +1,11 @@
+// Case 1 (README §7.2): coupling slip — every sensor is individually healthy.
+// Contracts and fault dictionary: examples/servo.melogdef
+$DOMAIN ROBOTICS.SERVO [deg] @dt=1ms
+# G> @t=4200 3:2'+ 3:3'= 3:4'= 3:5'= 3:6'= ;
+            3:2'= 3:3'+ 3:4'= 3:5'= 3:6'= ;
+            3:2'= 3:3'= 3:4'= 3:5'= 3:6'= ;
+            3:2'= 3:3'= 3:4'= 3:5'= 3:6'+ ;
+            3:2'= 3:3'= 3:4'+ 3:5'= 3:6'+ ;
+            3:2'= 3:3'= 3:4'1V8deg 3:5'9P2deg 3:6'= ||
+
+D> @id=H1 @ev=C5 @ok=2:1,2:2,2:3,6:1,6:2,6:3 @p=0.7 2:4 ~ slip ||
